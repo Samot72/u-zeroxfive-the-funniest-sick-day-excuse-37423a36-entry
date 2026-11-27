@@ -40,6 +40,10 @@ function assertValid(line: string): number {
   if (line !== line.trimStart()) {
     throw new Error("sick-day excuse must not start with leading whitespace");
   }
+  // No wasted words: a double space is a word doing no work.
+  if (line.includes("  ")) {
+    throw new Error("sick-day excuse must not contain double spaces");
+  }
   for (const ch of line) {
     if (ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f) {
       throw new Error("sick-day excuse must not contain control characters");
